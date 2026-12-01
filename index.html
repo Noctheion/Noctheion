@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="NOCTHEION creates AI-assisted digital services, career documents, social media content, and printable productivity toolkits.">
+<meta name="description" content="NOCTHEION creates AI-assisted digital services, career documents, social media content, and practical digital toolkits.">
 <title>NOCTHEION | Beyond the Ordinary</title>
 
 <style>
@@ -25,6 +25,10 @@
     background: var(--bg);
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
 }
@@ -34,6 +38,10 @@ a {
 }
 
 a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 4px;
@@ -143,7 +151,7 @@ p {
     color: var(--gold);
 }
 
-.btn, .card > a {
+.btn, .card > a, button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -151,16 +159,24 @@ p {
     padding: 11px 16px;
     border-radius: 7px;
     text-decoration: none;
+    font-family: inherit;
+    font-size: .95rem;
     font-weight: 650;
     background: var(--gold);
     color: #171020;
     border: 1px solid var(--gold);
+    cursor: pointer;
+    text-align: center;
 }
 
-.btn.secondary, .card > a {
+.btn.secondary, .card > a, button.secondary {
     background: transparent;
     color: var(--gold);
     border-color: #776343;
+}
+
+.btn:hover, .card > a:hover, button:hover {
+    filter: brightness(1.15);
 }
 
 .actions {
@@ -192,7 +208,6 @@ p {
 .card > a {
     margin-top: 10px;
     width: 100%;
-    text-align: center;
 }
 
 .price {
@@ -208,7 +223,7 @@ p {
 .notice {
     border-left: 3px solid var(--gold);
     padding: 8px 14px;
-    background: #191421;
+    background: var(--panel);
     border-radius: 4px;
 }
 
@@ -239,6 +254,81 @@ summary {
     min-height: 30px;
 }
 
+/* CUSTOMER INQUIRY FORM */
+
+.inquiry-form {
+    max-width: 780px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 650;
+    color: var(--text);
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #66566e;
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.email-preview {
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.email-preview p {
+    margin: 6px 0;
+}
+
+.email-address {
+    color: var(--gold);
+    font-weight: 650;
+}
+
+.email-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.email-actions button {
+    width: 100%;
+}
+
+.copy-button {
+    grid-column: 1 / -1;
+}
+
+#copy-status {
+    color: var(--gold);
+    min-height: 24px;
+    margin-top: 10px;
+}
+
 footer {
     border-top: 1px solid var(--line);
     padding: 24px;
@@ -258,6 +348,8 @@ footer {
 .skip:focus {
     top: 8px;
 }
+
+/* MOBILE LAYOUT */
 
 @media (max-width: 760px) {
     .navwrap {
@@ -299,7 +391,24 @@ footer {
 
     .actions .btn {
         flex: 1;
-        white-space: nowrap;
+    }
+
+    .inquiry-form {
+        padding: 18px;
+    }
+
+    .email-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .copy-button {
+        grid-column: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }
 </style>
@@ -330,6 +439,7 @@ footer {
 <!-- HOMEPAGE -->
 
 <section class="hero">
+
     <div>
         <div class="eyebrow">
             Noctheion · Beyond the Ordinary
@@ -358,6 +468,7 @@ footer {
         class="emblem"
         src="noctheion.webp"
         alt="NOCTHEION — Beyond the Ordinary, golden celestial emblem">
+
 </section>
 
 <!-- PROFESSIONAL SERVICES -->
@@ -380,7 +491,8 @@ footer {
                 document.
             </p>
 
-            <a href="mailto:Noctheion@outlook.com?subject=NOCTHEION%20-%20Resume%20Refresh">
+            <a href="#contact"
+               data-inquiry="Resume Refresh — $79">
                 Request Resume Refresh
             </a>
         </article>
@@ -395,7 +507,8 @@ footer {
                 About draft. One revision included.
             </p>
 
-            <a href="mailto:Noctheion@outlook.com?subject=NOCTHEION%20-%20Career%20Package">
+            <a href="#contact"
+               data-inquiry="Career Package — $149">
                 Request Career Package
             </a>
         </article>
@@ -411,12 +524,14 @@ footer {
                 calendar. One revision included.
             </p>
 
-            <a href="mailto:Noctheion@outlook.com?subject=NOCTHEION%20-%20Content%20Starter">
+            <a href="#contact"
+               data-inquiry="Content Starter — $199">
                 Request Content Starter
             </a>
         </article>
 
     </div>
+
 </section>
 
 <!-- PORTFOLIO -->
@@ -441,7 +556,9 @@ footer {
                 formatting approach.
             </p>
 
-            <a href="samples/resume-sample.html">
+            <a href="resume-sample.html"
+               target="_blank"
+               rel="noopener noreferrer">
                 View example
             </a>
         </article>
@@ -454,12 +571,15 @@ footer {
                 for a fictional business.
             </p>
 
-            <a href="samples/content-sample.html">
+            <a href="content-sample.html"
+               target="_blank"
+               rel="noopener noreferrer">
                 View example
             </a>
         </article>
 
     </div>
+
 </section>
 
 <!-- DIGITAL PRODUCTS -->
@@ -489,7 +609,8 @@ footer {
 
             <a class="checkout-link"
                data-product="JOB_SEARCH"
-               href="mailto:Noctheion@outlook.com?subject=NOCTHEION%20-%20Job%20Search%20Toolkit">
+               data-inquiry="Job Search Command Center — $19"
+               href="#contact">
                 Ask about this planner
             </a>
         </article>
@@ -507,7 +628,8 @@ footer {
 
             <a class="checkout-link"
                data-product="CONTENT_PLANNER"
-               href="mailto:Noctheion@outlook.com?subject=NOCTHEION%20-%20Content%20Planner">
+               data-inquiry="30-Day Content Planner — $29"
+               href="#contact">
                 Ask about this planner
             </a>
         </article>
@@ -525,7 +647,8 @@ footer {
 
             <a class="checkout-link"
                data-product="MONEY_PLANNER"
-               href="mailto:Noctheion@outlook.com?subject=NOCTHEION%20-%20Money%20Planner">
+               data-inquiry="Monthly Money Planner — $15"
+               href="#contact">
                 Ask about this planner
             </a>
         </article>
@@ -534,7 +657,7 @@ footer {
 
     <p class="small notice">
         Online checkout is coming soon.
-        Email us for purchase details.
+        Contact us for purchase details.
     </p>
 
 </section>
@@ -543,7 +666,7 @@ footer {
 
 <section class="compact" id="commerce">
 
-    <div class="eyebrow">Noctheion Commerce</div>
+    <div class="eyebrow">Discover something different</div>
     <h2>Noctheion Commerce</h2>
 
     <p>
@@ -558,7 +681,7 @@ footer {
 
 <section class="compact" id="media">
 
-    <div class="eyebrow">Noctheion Media</div>
+    <div class="eyebrow">Original entertainment</div>
     <h2>Noctheion Media</h2>
 
     <div class="grid">
@@ -609,6 +732,7 @@ footer {
         </article>
 
     </div>
+
 </section>
 
 <!-- FREQUENTLY ASKED QUESTIONS -->
@@ -621,9 +745,10 @@ footer {
         <summary>How do I request a service?</summary>
 
         <p>
-            Choose a service and email us.
-            We will confirm scope, timing and payment
-            terms before starting.
+            Select a service and complete the inquiry form.
+            Open your preferred email provider and send
+            your inquiry. We will confirm scope, timing
+            and payment terms before starting.
         </p>
     </details>
 
@@ -631,7 +756,7 @@ footer {
         <summary>Can I buy a planner online?</summary>
 
         <p>
-            Checkout is not connected yet.
+            Online checkout is not connected yet.
             Use the inquiry button to ask about a planner.
         </p>
     </details>
@@ -647,9 +772,19 @@ footer {
         </p>
     </details>
 
+    <details>
+        <summary>What if my email application does not work?</summary>
+
+        <p>
+            Use the Gmail or Outlook option in our inquiry
+            form. You can also copy the inquiry details
+            and paste them into your preferred email service.
+        </p>
+    </details>
+
 </section>
 
-<!-- CONTACT -->
+<!-- CUSTOMER INQUIRY FORM -->
 
 <section id="contact">
 
@@ -657,28 +792,183 @@ footer {
     <h2>Let’s work together</h2>
 
     <p>
-        Share your project, deadline, and any existing
-        materials. We'll confirm scope, delivery date,
-        and payment terms before starting.
+        Select a service or product and tell us what
+        you need. We'll confirm availability, pricing,
+        delivery and payment details.
     </p>
 
-    <a class="btn"
-       href="mailto:Noctheion@outlook.com?subject=NOCTHEION%20-%20New%20Project&amp;body=Service%3A%0ADeadline%3A%0AProject%20details%3A">
-        Start a project
-    </a>
+    <form class="inquiry-form" id="inquiry-form">
+
+        <div class="field">
+            <label for="inquiry-item">
+                Service or product
+            </label>
+
+            <select id="inquiry-item">
+
+                <option value="General inquiry">
+                    General inquiry
+                </option>
+
+                <optgroup label="Professional services">
+
+                    <option value="Resume Refresh — $79">
+                        Resume Refresh — $79
+                    </option>
+
+                    <option value="Career Package — $149">
+                        Career Package — $149
+                    </option>
+
+                    <option value="Content Starter — $199">
+                        Content Starter — $199
+                    </option>
+
+                </optgroup>
+
+                <optgroup label="Digital products">
+
+                    <option value="Job Search Command Center — $19">
+                        Job Search Command Center — $19
+                    </option>
+
+                    <option value="30-Day Content Planner — $29">
+                        30-Day Content Planner — $29
+                    </option>
+
+                    <option value="Monthly Money Planner — $15">
+                        Monthly Money Planner — $15
+                    </option>
+
+                </optgroup>
+
+                <option value="Commerce inquiry">
+                    Commerce inquiry
+                </option>
+
+                <option value="Media or collaboration inquiry">
+                    Media or collaboration inquiry
+                </option>
+
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="customer-name">
+                Your name (optional)
+            </label>
+
+            <input
+                type="text"
+                id="customer-name"
+                autocomplete="name"
+                placeholder="Enter your name">
+        </div>
+
+        <div class="field">
+            <label for="customer-email">
+                Your email (optional)
+            </label>
+
+            <input
+                type="email"
+                id="customer-email"
+                autocomplete="email"
+                placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+            <label for="customer-message">
+                Project details or questions
+            </label>
+
+            <textarea
+                id="customer-message"
+                placeholder="Tell us what you need, your preferred deadline, or any questions you have."></textarea>
+        </div>
+
+        <div class="email-preview">
+
+            <p><strong>Send to:</strong></p>
+
+            <p class="email-address">
+                Noctheion@outlook.com
+            </p>
+
+            <p><strong>Subject:</strong></p>
+
+            <p id="email-subject">
+                NOCTHEION - General inquiry
+            </p>
+
+        </div>
+
+        <div class="email-actions">
+
+            <button type="button" id="gmail-button">
+                Open in Gmail
+            </button>
+
+            <button type="button" id="outlook-button">
+                Open in Outlook
+            </button>
+
+            <button
+                type="button"
+                class="secondary copy-button"
+                id="copy-button">
+                Copy inquiry details
+            </button>
+
+        </div>
+
+        <p id="copy-status"
+           class="small"
+           role="status"
+           aria-live="polite"></p>
+
+        <div id="manual-copy" hidden>
+            <label for="copy-text">
+                Select and copy your inquiry
+            </label>
+
+            <textarea id="copy-text" readonly></textarea>
+        </div>
+
+        <p class="small">
+            Gmail and Outlook open a prefilled email draft.
+            You may need to sign in. Review your message
+            and click Send in your email account.
+            Nothing is submitted automatically.
+        </p>
+
+        <noscript>
+            <p>
+                JavaScript is required for the inquiry
+                buttons. Please email Noctheion@outlook.com
+                directly using your preferred email provider.
+            </p>
+        </noscript>
+
+    </form>
+
+    <p class="small">
+        Please do not include passwords, financial account
+        details, Social Security numbers or other sensitive
+        personal information in your initial inquiry.
+    </p>
 
     <p class="small">
         AI tools assist with drafting; we review work
         before delivery. We do not guarantee job offers,
-        sales, or social engagement. Please avoid sending
-        sensitive personal information until secure
-        handling is agreed.
+        sales or social engagement.
     </p>
 
     <p>
-        <a href="mailto:Noctheion@outlook.com">
+        Business email:
+        <strong class="email-address">
             Noctheion@outlook.com
-        </a>
+        </strong>
     </p>
 
 </section>
@@ -688,15 +978,236 @@ footer {
 <!-- FOOTER -->
 
 <footer>
-    <strong>NOCTHEION</strong>
 
-    <p>
-        Digital services &amp; downloadable tools
-        • © 2026 NOCTHEION
+    <strong>✦ NOCTHEION</strong>
+
+    <p>Beyond the Ordinary.</p>
+
+    <p class="small">
+        Digital · Commerce · Media
+        <br>
+        © 2026 NOCTHEION
     </p>
+
+    <a href="#top">Back to top ↑</a>
+
 </footer>
 
+<!-- EXISTING PAYHIP CONFIGURATION -->
+
 <script src="store-config.js"></script>
+
+<!-- CUSTOMER INQUIRY FUNCTIONS -->
+
+<script>
+"use strict";
+
+const businessEmail = "Noctheion@outlook.com";
+
+const inquiryItem =
+    document.getElementById("inquiry-item");
+
+const customerName =
+    document.getElementById("customer-name");
+
+const customerEmail =
+    document.getElementById("customer-email");
+
+const customerMessage =
+    document.getElementById("customer-message");
+
+const emailSubject =
+    document.getElementById("email-subject");
+
+const copyStatus =
+    document.getElementById("copy-status");
+
+const inquiryForm =
+    document.getElementById("inquiry-form");
+
+function updateSubject() {
+    emailSubject.textContent =
+        "NOCTHEION - " + inquiryItem.value;
+
+    copyStatus.textContent = "";
+
+    document.getElementById("manual-copy").hidden = true;
+}
+
+inquiryItem.addEventListener("change", updateSubject);
+
+inquiryForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+});
+
+function getInquiry() {
+
+    const selectedItem = inquiryItem.value;
+
+    const subject =
+        "NOCTHEION - " + selectedItem;
+
+    const name =
+        customerName.value.trim() || "Not provided";
+
+    const email =
+        customerEmail.value.trim() || "Reply to sender";
+
+    const message =
+        customerMessage.value.trim() ||
+        "Please provide more information.";
+
+    const body = [
+        "Hello NOCTHEION,",
+        "",
+        "I am interested in: " + selectedItem,
+        "",
+        "Name: " + name,
+        "Contact email: " + email,
+        "",
+        "Project details or questions:",
+        message,
+        "",
+        "Thank you."
+    ].join("\n");
+
+    return {
+        subject: subject,
+        body: body
+    };
+}
+
+/* CONNECT ALL SERVICE AND PRODUCT BUTTONS */
+
+document.querySelectorAll("[data-inquiry]")
+    .forEach(function(link) {
+
+        link.addEventListener("click", function(event) {
+
+            /*
+            If a verified Payhip checkout link has been
+            configured, allow normal checkout navigation.
+            */
+
+            if (link.getAttribute("href") !== "#contact") {
+                return;
+            }
+
+            event.preventDefault();
+
+            inquiryItem.value = link.dataset.inquiry;
+
+            updateSubject();
+
+            document.getElementById("contact")
+                .scrollIntoView({ behavior: "auto" });
+
+            inquiryItem.focus({ preventScroll: true });
+
+        });
+
+    });
+
+/* OPEN GMAIL WITH PREFILLED INQUIRY */
+
+document.getElementById("gmail-button")
+    .addEventListener("click", function() {
+
+        if (!inquiryForm.reportValidity()) {
+            return;
+        }
+
+        const inquiry = getInquiry();
+
+        const gmailUrl =
+            "https://mail.google.com/mail/?view=cm&fs=1" +
+            "&to=" + encodeURIComponent(businessEmail) +
+            "&su=" + encodeURIComponent(inquiry.subject) +
+            "&body=" + encodeURIComponent(inquiry.body);
+
+        window.open(
+            gmailUrl,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    });
+
+/* OPEN OUTLOOK WITH PREFILLED INQUIRY */
+
+document.getElementById("outlook-button")
+    .addEventListener("click", function() {
+
+        if (!inquiryForm.reportValidity()) {
+            return;
+        }
+
+        const inquiry = getInquiry();
+
+        const outlookUrl =
+            "https://outlook.live.com/mail/0/deeplink/compose" +
+            "?to=" + encodeURIComponent(businessEmail) +
+            "&subject=" + encodeURIComponent(inquiry.subject) +
+            "&body=" + encodeURIComponent(inquiry.body);
+
+        window.open(
+            outlookUrl,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    });
+
+/* COPY COMPLETE INQUIRY DETAILS */
+
+document.getElementById("copy-button")
+    .addEventListener("click", async function() {
+
+        if (!inquiryForm.reportValidity()) {
+            return;
+        }
+
+        const inquiry = getInquiry();
+
+        const copyText =
+            "To: " + businessEmail +
+            "\nSubject: " + inquiry.subject +
+            "\n\n" + inquiry.body;
+
+        try {
+
+            await navigator.clipboard.writeText(copyText);
+
+            copyStatus.textContent =
+                "Inquiry copied! Paste it into your preferred email application.";
+
+            document.getElementById("manual-copy").hidden = true;
+
+        } catch (error) {
+
+            const manualCopy =
+                document.getElementById("manual-copy");
+
+            const textArea =
+                document.getElementById("copy-text");
+
+            manualCopy.hidden = false;
+
+            textArea.value = copyText;
+
+            textArea.focus();
+            textArea.select();
+
+            copyStatus.textContent =
+                "Automatic copying is unavailable. Press Ctrl+C or use your device's copy command.";
+
+        }
+
+    });
+
+updateSubject();
+
+</script>
 
 </body>
 </html>

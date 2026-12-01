@@ -1,0 +1,2 @@
+NOCTHEION review edition
+Extract all files and open index.html in a browser. Keep assets and samples alongside index.html. No live deployment has been made. Checkout remains pending; configure verified Payhip URLs in store-config.js before enabling sales.

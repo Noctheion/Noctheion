@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
     <url>
         <loc>https://noctheion.github.io/Noctheion/</loc>
     </url>
+
+    <url>
+        <loc>https://noctheion.github.io/Noctheion/publishing.html</loc>
+    </url>
+
     <url>
         <loc>https://noctheion.github.io/Noctheion/quote-gone-wrong.html</loc>
     </url>
+
     <url>
         <loc>https://noctheion.github.io/Noctheion/forkful-of-mischief.html</loc>
     </url>
+
     <url>
         <loc>https://noctheion.github.io/Noctheion/buddy-the-stoner-dog.html</loc>
     </url>
-    <url>
-        <loc>https://noctheion.github.io/Noctheion/resume-sample.html</loc>
-    </url>
-    <url>
-        <loc>https://noctheion.github.io/Noctheion/content-sample.html</loc>
-    </url>
+
 </urlset>
